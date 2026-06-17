@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedIMC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════ TELA DE LOGIN ══════════════ -->
+  <div id="screen-login" class="screen active">
+    <canvas id="canvas-login"></canvas>
+    <div class="auth-card">
+      <h1 class="logo-title">MedIMC</h1>
+      <p class="auth-subtitle">Acesse sua conta para começar os atendimentos</p>
+      <div class="form-group">
+        <label>RA (Registro de Aluno)</label>
+        <input type="text" id="login-ra" placeholder="Ex: 47284" />
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="login-senha" placeholder="Sua senha" />
+      </div>
+      <button class="btn-primary" id="btn-login">Entrar</button>
+      <p class="auth-switch">Não tem uma conta? <a href="#" id="link-to-register">Cadastre-se</a></p>
+      <div id="login-error" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ TELA DE CADASTRO ══════════════ -->
+  <div id="screen-register" class="screen">
+    <canvas id="canvas-register"></canvas>
+    <div class="auth-card">
+      <h1 class="logo-title">MedIMC</h1>
+      <p class="auth-subtitle">Crie sua conta para começar a atender</p>
+      <div class="form-group">
+        <label>Nome Completo</label>
+        <input type="text" id="reg-nome" placeholder="Seu nome completo" />
+      </div>
+      <div class="form-group">
+        <label>Especialidade</label>
+        <input type="text" id="reg-especialidade" placeholder="Ex: Nutricionista, Médico..." />
+      </div>
+      <div class="form-group">
+        <label>RA (Registro de Aluno)</label>
+        <input type="text" id="reg-ra" placeholder="Ex: 47284" />
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="reg-senha" placeholder="Mínimo 6 caracteres" />
+      </div>
+      <div class="form-group">
+        <label>Confirmar Senha</label>
+        <input type="password" id="reg-confirmar" placeholder="Confirme sua senha" />
+      </div>
+      <button class="btn-primary" id="btn-register">Criar Conta</button>
+      <p class="auth-switch">Já tem uma conta? <a href="#" id="link-to-login">Faça login</a></p>
+      <div id="register-error" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ TELA DE LOBBY ══════════════ -->
+  <div id="screen-lobby" class="screen">
+    <canvas id="canvas-lobby"></canvas>
+    <header class="app-header">
+      <span class="app-logo">MedIMC</span>
+      <div class="header-user">
+        <div class="avatar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="user-info">
+          <span id="header-nome"></span>
+          <span id="header-especialidade" class="user-esp"></span>
+        </div>
+        <button class="btn-icon" id="btn-logout" title="Sair">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="lobby-main">
+      <div class="lobby-hero">
+        <div>
+          <h2 id="lobby-welcome">Bem-vindo, Dr(a).!</h2>
+          <p>Escolha uma sala para começar os atendimentos ou crie a sua</p>
+        </div>
+        <button class="btn-primary" id="btn-criar-sala">+ Criar Sala</button>
+      </div>
+
+      <div class="lobby-actions">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="busca-salas" placeholder="Buscar salas..." />
+        </div>
+        <div class="join-box">
+          <input type="text" id="join-code" placeholder="Código da sala (ex: AB12CD)" maxlength="6" />
+          <button class="btn-secondary" id="btn-join-code">Entrar</button>
+        </div>
+      </div>
+
+      <section id="section-publicas">
+        <h3 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          Salas Públicas
+        </h3>
+        <div id="lista-publicas" class="salas-grid"></div>
+      </section>
+
+      <section id="section-privadas">
+        <h3 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Salas Privadas
+        </h3>
+        <div id="lista-privadas" class="salas-grid"></div>
+      </section>
+
+      <section id="section-minhas">
+        <h3 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Minhas Salas
+        </h3>
+        <div id="lista-minhas" class="salas-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ══════════════ TELA CRIAR SALA ══════════════ -->
+  <div id="screen-criar" class="screen">
+    <div class="auth-card wide-card">
+      <button class="btn-back" id="btn-back-criar">← Voltar ao Lobby</button>
+      <h2>Criar Nova Sala</h2>
+      <p class="auth-subtitle">Configure sua sala de atendimento para receber pacientes e convidar colegas</p>
+      <div class="form-group">
+        <label>Nome da Sala</label>
+        <input type="text" id="criar-nome" placeholder="Ex: Clínica Nutrição" />
+      </div>
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea id="criar-desc" rows="3" placeholder="Descrição da sala..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Tipo de Sala</label>
+        <div class="tipo-selector">
+          <div class="tipo-option active" data-tipo="publica" id="tipo-publica">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+            <strong>Pública</strong>
+            <small>Qualquer profissional pode encontrar e entrar</small>
+          </div>
+          <div class="tipo-option" data-tipo="privada" id="tipo-privada">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <strong>Privada</strong>
+            <small>Apenas com convite ou senha</small>
+          </div>
+        </div>
+      </div>
+      <div class="form-group" id="group-senha-sala" style="display:none">
+        <label>Senha da Sala</label>
+        <input type="password" id="criar-senha" placeholder="Senha para entrar" />
+      </div>
+      <button class="btn-primary" id="btn-confirmar-criar">Criar Sala</button>
+      <div id="criar-error" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ TELA DA SALA ══════════════ -->
+  <div id="screen-sala" class="screen">
+    <header class="sala-header">
+      <button class="btn-back-sala" id="btn-back-sala">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div>
+        <h2 id="sala-titulo"></h2>
+        <span id="sala-membros-count" class="sala-count"></span>
+      </div>
+      <div class="sala-header-actions">
+        <button class="btn-secondary" id="btn-convidar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          Convidar
+        </button>
+        <button class="btn-primary" id="btn-novo-paciente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Novo Paciente
+        </button>
+      </div>
+    </header>
+
+    <div class="sala-body">
+      <section class="sala-profissionais">
+        <h3>Profissionais na sala</h3>
+        <div id="lista-profissionais" class="prof-list"></div>
+      </section>
+
+      <section class="sala-pacientes">
+        <div class="pacientes-header">
+          <h3>Pacientes Atendidos</h3>
+          <span id="pacientes-count" class="badge-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="pacientes-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Peso</th>
+                <th>Altura</th>
+                <th>IMC</th>
+                <th>Classificação</th>
+                <th>Registrado por</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pacientes"></tbody>
+          </table>
+        </div>
+        <div id="empty-pacientes" class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <p>Nenhum paciente registrado ainda.<br>Clique em "Novo Paciente" para começar.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAIS ══════════════ -->
+
+  <!-- Modal Novo Paciente -->
+  <div id="modal-paciente" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Novo Paciente</h3>
+        <button class="modal-close" id="close-modal-paciente">×</button>
+      </div>
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" id="pac-nome" placeholder="Nome do paciente" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Idade</label>
+          <input type="number" id="pac-idade" placeholder="anos" min="0" max="130" />
+        </div>
+        <div class="form-group">
+          <label>Peso (kg)</label>
+          <input type="number" id="pac-peso" placeholder="kg" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label>Altura (m)</label>
+          <input type="number" id="pac-altura" placeholder="m" step="0.01" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Observações</label>
+        <textarea id="pac-obs" rows="3" placeholder="Observações sobre o paciente..."></textarea>
+      </div>
+      <div id="imc-preview" class="imc-preview" style="display:none">
+        <span>IMC calculado: </span>
+        <strong id="imc-valor"></strong>
+        <span id="imc-class" class="imc-badge"></span>
+      </div>
+      <div id="pac-error" class="error-msg"></div>
+      <div class="modal-footer">
+        <button class="btn-outline" id="cancel-paciente">Cancelar</button>
+        <button class="btn-primary" id="btn-salvar-paciente">Registrar Paciente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Convidar -->
+  <div id="modal-convidar" class="modal-overlay">
+    <div class="modal-card small-card">
+      <div class="modal-header">
+        <h3>Convidar Profissional</h3>
+        <button class="modal-close" id="close-modal-convidar">×</button>
+      </div>
+      <div class="invite-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </div>
+      <p>Compartilhe o código abaixo com outros profissionais para que eles possam entrar nesta sala</p>
+      <div class="code-box">
+        <span id="invite-code"></span>
+        <button class="btn-copy" id="btn-copy-code">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <button class="btn-primary full-width" id="close-convidar-btn">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Modal Senha Sala Privada -->
+  <div id="modal-senha-sala" class="modal-overlay">
+    <div class="modal-card small-card">
+      <div class="modal-header">
+        <h3>Sala Privada</h3>
+        <button class="modal-close" id="close-modal-senha">×</button>
+      </div>
+      <p>Esta sala é privada. Digite a senha para entrar:</p>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="input-senha-sala" placeholder="Senha da sala" />
+      </div>
+      <div id="senha-sala-error" class="error-msg"></div>
+      <div class="modal-footer">
+        <button class="btn-outline" id="cancel-senha-sala">Cancelar</button>
+        <button class="btn-primary" id="confirm-senha-sala">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Paciente Detalhes -->
+  <div id="modal-detalhe" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="detalhe-nome-title">Detalhes do Paciente</h3>
+        <button class="modal-close" id="close-modal-detalhe">×</button>
+      </div>
+      <div id="detalhe-body"></div>
+      <div class="modal-footer">
+        <button class="btn-outline" id="btn-excluir-paciente" style="color:#e53e3e;border-color:#e53e3e">Excluir Registro</button>
+        <button class="btn-primary" id="close-detalhe-btn">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="animation.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
